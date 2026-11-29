@@ -457,6 +457,53 @@ function BelmontFeature() {
   )
 }
 
+// ─── Facebook video (sits right under the Latest section) ───────────────────
+const FB_VIDEO_URL = 'https://www.facebook.com/share/v/19yVQvRxP1/'
+// Use '16 / 9' for a normal video. For a vertical reel use '9 / 16' and a smaller FB_MAX_WIDTH (like 360).
+const FB_CREDIT = 'PIA Tarlac'
+const FB_ASPECT = '16 / 9'
+const FB_MAX_WIDTH = 760
+
+function FacebookVideo() {
+  const embedSrc =
+    'https://www.facebook.com/plugins/video.php?href=' +
+    encodeURIComponent(FB_VIDEO_URL) +
+    '&show_text=false&width=734&t=0'
+
+  return (
+    <section style={{ background: '#0d0d0d', padding: 'clamp(24px, 4vw, 44px) clamp(16px, 3vw, 40px)', textAlign: 'center' }}>
+      <span style={{ display: 'block', fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#C9A227', marginBottom: 18 }}>
+        Watch · Latest Video
+      </span>
+
+      <div style={{ maxWidth: FB_MAX_WIDTH, margin: '0 auto', aspectRatio: FB_ASPECT, background: '#000', boxShadow: '0 10px 40px rgba(0,0,0,0.55)' }}>
+        <iframe
+          src={embedSrc}
+          title="Boss Magazine PH video on Facebook"
+          style={{ width: '100%', height: '100%', border: 'none', overflow: 'hidden', display: 'block' }}
+          scrolling="no"
+          frameBorder="0"
+          allowFullScreen
+          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+        />
+      </div>
+
+      <p style={{ margin: '16px 0 0', fontSize: 12, letterSpacing: '0.12em', color: 'rgba(245,240,232,0.7)' }}>
+        Video credit: <span style={{ color: '#F5F0E8' }}>{FB_CREDIT}</span>
+      </p>
+
+      <a
+        href={FB_VIDEO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ display: 'inline-block', marginTop: 18, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#C9A227', textDecoration: 'none' }}
+      >
+        Watch on Facebook →
+      </a>
+    </section>
+  )
+}
+
 function SideAd() {
   return (
     <div className="side-ad">
@@ -552,6 +599,9 @@ export default function Home() {
             loading={loading}
             onOpenMag={setViewingMag}
           />
+
+          {/* FACEBOOK VIDEO — right under the magazines / latest section */}
+          <FacebookVideo />
 
           {/* BELMONT HOTEL ILOILO — new top feature */}
           <BelmontFeature />
