@@ -458,17 +458,17 @@ function BelmontFeature() {
 }
 
 // ─── Facebook video (sits right under the Latest section) ───────────────────
-const FB_VIDEO_URL = 'https://www.facebook.com/share/v/19yVQvRxP1/'
-// Use '16 / 9' for a normal video. For a vertical reel use '9 / 16' and a smaller FB_MAX_WIDTH (like 360).
+const FB_VIDEO_URL = 'https://www.facebook.com/reel/1835187971123867'
+// Vertical reel: '9 / 16' and a narrow width. For a normal widescreen video use '16 / 9' and FB_MAX_WIDTH 760.
 const FB_CREDIT = 'PIA Tarlac'
-const FB_ASPECT = '16 / 9'
-const FB_MAX_WIDTH = 760
+const FB_ASPECT = '9 / 16'
+const FB_MAX_WIDTH = 360
 
 function FacebookVideo() {
   const embedSrc =
     'https://www.facebook.com/plugins/video.php?href=' +
     encodeURIComponent(FB_VIDEO_URL) +
-    '&show_text=false&width=734&t=0'
+    '&show_text=false&width=' + FB_MAX_WIDTH + '&t=0'
 
   return (
     <section style={{ background: '#0d0d0d', padding: 'clamp(24px, 4vw, 44px) clamp(16px, 3vw, 40px)', textAlign: 'center' }}>
