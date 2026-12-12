@@ -1,0 +1,57 @@
+/* String of Christmas lights pinned to the top of the navbar */
+.xmas-lights {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 30px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.xmas-lights__wire { position: absolute; top: 0; left: 0; display: block; }
+.xmas-lights__wire path {
+  stroke: #2b3a2a;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.35));
+}
+[data-boss-theme="ivory"] .xmas-lights__wire path { stroke: #3d4a3b; }
+
+/* Each bulb: a cap plus a glass drop that glows in its colour */
+.xmas-bulb {
+  --c: #ff4d4d;
+  --glow: rgba(255,77,77,.75);
+  position: absolute;
+  top: 9px;
+  width: 9px;
+  height: 14px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85) 0 12%, var(--c) 45%);
+  box-shadow: 0 0 6px 1px var(--glow), 0 0 16px 3px var(--glow);
+  animation: xmas-twinkle 2s ease-in-out infinite;
+}
+.xmas-bulb::before {          /* socket cap */
+  content: '';
+  position: absolute;
+  top: -4px; left: 50%;
+  width: 6px; height: 5px;
+  margin-left: -3px;
+  border-radius: 1px;
+  background: linear-gradient(#5b5b4f, #2c2c25);
+}
+
+.xmas-bulb--red   { --c: #ff3b3b; --glow: rgba(255,59,59,.75); }
+.xmas-bulb--gold  { --c: #ffc93c; --glow: rgba(255,201,60,.75); }
+.xmas-bulb--green { --c: #2fd36b; --glow: rgba(47,211,107,.7); }
+.xmas-bulb--blue  { --c: #4aa8ff; --glow: rgba(74,168,255,.7); }
+.xmas-bulb--white { --c: #fff6dc; --glow: rgba(255,246,220,.7); }
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1;   filter: brightness(1.1); }
+  45%      { opacity: .35; filter: brightness(.6); box-shadow: 0 0 2px 0 var(--glow); }
+  60%      { opacity: .9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb { animation: none; }
+}

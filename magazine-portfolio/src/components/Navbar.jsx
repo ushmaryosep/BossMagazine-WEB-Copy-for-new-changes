@@ -1,11 +1,15 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import ThemePicker from './ThemePicker'
+import ChristmasLights from './ChristmasLights'
+import { useReaderTheme } from '../lib/readerTheme'
 import './Navbar.css'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
+  const { festive } = useReaderTheme()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -21,7 +25,8 @@ export default function Navbar() {
   ]
 
   return (
-    <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+    <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''} ${festive ? 'navbar--festive' : ''}`}>
+      <ChristmasLights />
       <Link to="/" className="navbar__logo">
         <img src="/logo.png" alt="Boss Magazine Ph" />
       </Link>
@@ -39,7 +44,10 @@ export default function Navbar() {
         ))}
       </ul>
 
-      <Link to="/magazines" className="navbar__cta">View Issues</Link>
+      <div className="navbar__actions">
+        <ThemePicker />
+        <Link to="/magazines" className="navbar__cta">View Issues</Link>
+      </div>
 
       <button
         className="navbar__burger"
@@ -61,6 +69,7 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
+          <ThemePicker inline />
         </div>
       )}
     </nav>

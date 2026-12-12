@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Partners from './components/Partners'
 import Gallery from './components/Gallery'
+import BossParticles from './components/BossParticles'
 import Home from './pages/Home'
 import Articles from './pages/Articles'
 import ArticleDetail from './pages/ArticleDetail'
@@ -21,7 +22,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <BossParticles />
       <Navbar />
+      <div className="site-content">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/articles" element={<Articles />} />
@@ -32,6 +35,7 @@ export default function App() {
       <Gallery />
       <Partners />
       <Footer />
+      </div>
     </BrowserRouter>
   )
 }

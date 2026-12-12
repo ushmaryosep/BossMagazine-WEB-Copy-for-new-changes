@@ -5,7 +5,7 @@
 
 .magazines-page__hero {
   padding: 64px 56px 48px;
-  border-bottom: 1px solid rgba(201,150,12,0.1);
+  border-bottom: 1px solid rgba(var(--accent-rgb),0.1);
 }
 
 .magazines-page__title {
@@ -18,7 +18,7 @@
 .magazines-page__sub {
   font-size: 13px;
   font-weight: 300;
-  color: rgba(245,240,232,0.4);
+  color: rgba(var(--text-rgb),0.4);
   letter-spacing: 0.3px;
 }
 

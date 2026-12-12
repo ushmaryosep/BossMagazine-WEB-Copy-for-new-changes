@@ -3,6 +3,7 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
+  /* House look (Noir Gold). Other themes re-point these below. */
   --gold: #C9960C;
   --gold-light: #E8B832;
   --gold-bright: #F5D060;
@@ -14,6 +15,97 @@
   --white: #F5F0E8;
   --gray: rgba(245,240,232,0.45);
   --gray-dim: rgba(245,240,232,0.25);
+  --on-gold: #0A0A0A;          /* text on a gold fill */
+
+  --bg-rgb: 10,10,10;          /* for translucent scrims */
+  --surface-rgb: 17,17,17;
+  --text-rgb: 245,240,232;
+  --accent-rgb: 201,150,12;    /* glows and particles */
+  --snow-rgb: 255,255,255;
+  --particle-alpha: 1;
+
+  /* page sections are slightly see-through so the particles show behind them */
+  --sec:  rgba(var(--bg-rgb),0.62);
+  --sec2: rgba(var(--surface-rgb),0.74);
+  color-scheme: dark;
+}
+
+/* ── Reader themes (set by the theme picker as data-boss-theme on <html>) ── */
+[data-boss-theme="ivory"] {          /* Ivory Ink — warm paper, black ink */
+  --gold: #85600f; --gold-light: #6e4f0b; --gold-bright: #5c4209; --gold-dim: #b8913f;
+  --gold-faint: rgba(133,96,15,0.10);
+  --black: #f6f2ea; --black2: #fffdf8; --black3: #efe9dd;
+  --white: #1a1814; --gray: rgba(26,24,20,0.62); --gray-dim: rgba(26,24,20,0.4);
+  --on-gold: #fffdf8;
+  --bg-rgb: 246,242,234; --surface-rgb: 255,253,248; --text-rgb: 26,24,20;
+  --accent-rgb: 150,110,30; --snow-rgb: 140,155,175; --particle-alpha: .55;
+  color-scheme: light;
+}
+[data-boss-theme="saffron"] {        /* Onyx Saffron — black and bright yellow */
+  --gold: #f5c400; --gold-light: #ffd83d; --gold-bright: #ffe57a; --gold-dim: #b38f00;
+  --gold-faint: rgba(245,196,0,0.12);
+  --black: #050505; --black2: #111111; --black3: #1a1a1a;
+  --white: #fafafa; --gray: rgba(250,250,250,0.5); --gray-dim: rgba(250,250,250,0.28);
+  --on-gold: #0a0a0a;
+  --bg-rgb: 5,5,5; --surface-rgb: 17,17,17; --text-rgb: 250,250,250; --accent-rgb: 245,196,0;
+}
+[data-boss-theme="pearl"] {          /* Midnight Pearl — navy and champagne */
+  --gold: #e3cf9f; --gold-light: #f4e6c3; --gold-bright: #fff3d6; --gold-dim: #9c8a60;
+  --gold-faint: rgba(227,207,159,0.12);
+  --black: #0b1020; --black2: #121a2e; --black3: #1a2440;
+  --white: #eef1f7; --gray: rgba(238,241,247,0.55); --gray-dim: rgba(238,241,247,0.3);
+  --on-gold: #0b1020;
+  --bg-rgb: 11,16,32; --surface-rgb: 18,26,46; --text-rgb: 238,241,247;
+  --accent-rgb: 227,207,159; --particle-alpha: .9;
+}
+[data-boss-theme="emerald"] {        /* Emerald Reserve — forest green and brass */
+  --gold: #d9b45a; --gold-light: #ecc970; --gold-bright: #f5dc96; --gold-dim: #9c7f35;
+  --gold-faint: rgba(217,180,90,0.12);
+  --black: #07130f; --black2: #0d1d17; --black3: #13281f;
+  --white: #eef3ef; --gray: rgba(238,243,239,0.55); --gray-dim: rgba(238,243,239,0.3);
+  --on-gold: #07130f;
+  --bg-rgb: 7,19,15; --surface-rgb: 13,29,23; --text-rgb: 238,243,239; --accent-rgb: 217,180,90;
+}
+[data-boss-theme="sepia"] {          /* Narra Sepia — warm wood, low blue light */
+  --gold: #e3ab6c; --gold-light: #f2c290; --gold-bright: #f8d6b0; --gold-dim: #a8794a;
+  --gold-faint: rgba(227,171,108,0.12);
+  --black: #1b1510; --black2: #241c16; --black3: #2e241c;
+  --white: #f2e6d6; --gray: rgba(242,230,214,0.55); --gray-dim: rgba(242,230,214,0.3);
+  --on-gold: #1b1510;
+  --bg-rgb: 27,21,16; --surface-rgb: 36,28,22; --text-rgb: 242,230,214;
+  --accent-rgb: 227,171,108; --particle-alpha: .8;
+}
+
+/* Full-screen viewers and text laid over photos stay dark in every theme,
+   so captions keep their contrast on light themes too */
+.lb, .gallery-modal, .mv,
+.main-carousel, .sub-carousel, .home-finpro-hero,
+.issue-cover__eyebrow, .issue-cover__mag {
+  --black: #0A0A0A; --black2: #111111; --black3: #181818;
+  --white: #F5F0E8; --gray: rgba(245,240,232,0.45); --gray-dim: rgba(245,240,232,0.25);
+  --bg-rgb: 10,10,10; --surface-rgb: 17,17,17; --text-rgb: 245,240,232;
+  color-scheme: dark;
+}
+
+/* Particles sit behind the page; content sits above them */
+.boss-particles {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  pointer-events: none; z-index: 0; display: block;
+}
+.site-content { position: relative; z-index: 1; }
+
+html[data-boss-theme] .home-layout,
+html[data-boss-theme] .about-bosstv { background: var(--sec); }
+html[data-boss-theme] .home-side,
+html[data-boss-theme] .home-stats,
+html[data-boss-theme] .magazines-section,
+html[data-boss-theme] .gallery,
+html[data-boss-theme] .partners,
+html[data-boss-theme] .footer,
+html[data-boss-theme] .about-editorial { background: var(--sec2); }
+
+body, .navbar, .footer, .partners, .gallery {
+  transition: background-color .4s ease, color .4s ease;
 }
 
 html { scroll-behavior: smooth; }

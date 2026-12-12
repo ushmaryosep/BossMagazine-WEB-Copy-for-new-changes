@@ -181,14 +181,14 @@ function SpotlightHero() {
 
   return (
     <>
-      <div style={{ background: '#0d0d0d', padding: '32px 16px 24px', textAlign: 'center' }}>
+      <div style={{ background: 'var(--sec2)', padding: '32px 16px 24px', textAlign: 'center' }}>
         <span
           style={{
             display: 'block',
             fontSize: 11,
             letterSpacing: '0.3em',
             textTransform: 'uppercase',
-            color: '#C9A227',
+            color: 'var(--gold)',
             marginBottom: 20,
           }}
         >
@@ -209,7 +209,7 @@ function SpotlightHero() {
                 objectFit: 'contain',
                 cursor: 'zoom-in',
                 boxShadow: '0 8px 40px rgba(0,0,0,0.6)',
-                background: '#151515',
+                background: 'var(--black3)',
               }}
             />
           ))}
@@ -222,7 +222,7 @@ function SpotlightHero() {
             fontSize: 10,
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
-            color: 'rgba(245,240,232,0.5)',
+            color: 'rgba(var(--text-rgb),0.5)',
           }}
         >
           Click a poster to view full image
@@ -257,7 +257,7 @@ function BcdaHero() {
 
   return (
     <>
-      <div style={{ background: '#0d0d0d' }}>
+      <div style={{ background: 'var(--sec2)' }}>
         <img
           src={BCDA_PHOTO}
           alt="Japanese investors and BCDA officials in New Clark City"
@@ -266,21 +266,21 @@ function BcdaHero() {
         />
 
         <div style={{ maxWidth: 960, margin: '0 auto', padding: '28px clamp(16px, 4vw, 48px) 36px', textAlign: 'left' }}>
-          <span style={{ display: 'block', fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#C9A227', marginBottom: 14 }}>
+          <span style={{ display: 'block', fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: 14 }}>
             Feature
           </span>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 500, fontSize: 'clamp(22px, 3vw, 34px)', lineHeight: 1.25, color: '#F5F0E8', margin: '0 0 20px' }}>
+          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 500, fontSize: 'clamp(22px, 3vw, 34px)', lineHeight: 1.25, color: 'var(--white)', margin: '0 0 20px' }}>
             {BCDA_TITLE}
           </h2>
           {BCDA_PARAGRAPHS.map((p, i) => (
-            <p key={i} style={{ fontSize: 15, lineHeight: 1.75, color: 'rgba(245,240,232,0.82)', margin: '0 0 16px' }}>
+            <p key={i} style={{ fontSize: 15, lineHeight: 1.75, color: 'rgba(var(--text-rgb),0.82)', margin: '0 0 16px' }}>
               {p}
             </p>
           ))}
-          <p style={{ fontSize: 15, lineHeight: 1.75, fontStyle: 'italic', color: '#F5F0E8', margin: '24px 0 16px' }}>
+          <p style={{ fontSize: 15, lineHeight: 1.75, fontStyle: 'italic', color: 'var(--white)', margin: '24px 0 16px' }}>
             {BCDA_TAGLINE}
           </p>
-          <p style={{ fontSize: 12, lineHeight: 1.8, color: '#C9A227', margin: 0, wordBreak: 'break-word' }}>
+          <p style={{ fontSize: 12, lineHeight: 1.8, color: 'var(--gold)', margin: 0, wordBreak: 'break-word' }}>
             {BCDA_TAGS}
           </p>
         </div>
@@ -333,25 +333,25 @@ const BEL_MOMENTS = [
 ]
 
 function BelmontFeature() {
-  const gold = '#C9A227'
-  const cream = '#F5F0E8'
+  const gold = 'var(--gold)'
+  const cream = 'var(--white)'
   const serif = "'Cormorant Garamond', Georgia, serif"
   const eyebrow = { display: 'block', fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: gold, marginBottom: 14 }
   const heading = { fontFamily: serif, fontWeight: 500, fontSize: 'clamp(20px, 2.4vw, 28px)', lineHeight: 1.25, letterSpacing: '0.02em', color: cream, margin: '0 0 16px' }
-  const para = { fontSize: 15, lineHeight: 1.8, color: 'rgba(245,240,232,0.82)', margin: '0 0 14px' }
+  const para = { fontSize: 15, lineHeight: 1.8, color: 'rgba(var(--text-rgb),0.82)', margin: '0 0 14px' }
   const split = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 36, alignItems: 'center' }
   const photo = { display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', boxShadow: '0 10px 40px rgba(0,0,0,0.55)' }
-  const divider = { height: 1, background: 'rgba(201,162,39,0.25)', margin: 'clamp(32px, 5vw, 56px) 0' }
-  const box = { border: '1px solid rgba(201,162,39,0.35)', padding: '20px 22px' }
+  const divider = { height: 1, background: 'rgba(var(--accent-rgb),0.25)', margin: 'clamp(32px, 5vw, 56px) 0' }
+  const box = { border: '1px solid rgba(var(--accent-rgb),0.35)', padding: '20px 22px' }
 
   return (
-    <section style={{ background: '#0d0d0d', padding: 'clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px) 48px' }}>
+    <section style={{ background: 'var(--sec2)', padding: 'clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px) 48px' }}>
       {/* header */}
       <span style={eyebrow}>Feature · Hospitality · Iloilo</span>
       <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(24px, 3.4vw, 42px)', lineHeight: 1.15, color: cream, margin: '0 0 18px' }}>
         {BEL_TITLE}
       </h2>
-      <p style={{ fontSize: 'clamp(15px, 1.4vw, 18px)', lineHeight: 1.65, fontStyle: 'italic', color: 'rgba(245,240,232,0.7)', margin: '0 0 28px' }}>
+      <p style={{ fontSize: 'clamp(15px, 1.4vw, 18px)', lineHeight: 1.65, fontStyle: 'italic', color: 'rgba(var(--text-rgb),0.7)', margin: '0 0 28px' }}>
         {BEL_DECK}
       </p>
 
@@ -382,15 +382,15 @@ function BelmontFeature() {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 28 }}>
         <div style={{ ...box, flex: '1 1 160px' }}>
           <span style={{ display: 'block', fontFamily: serif, fontSize: 40, lineHeight: 1, color: gold }}>300</span>
-          <span style={{ display: 'block', marginTop: 8, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(245,240,232,0.6)' }}>Guests, Northern Islands Grand Ballroom</span>
+          <span style={{ display: 'block', marginTop: 8, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(var(--text-rgb),0.6)' }}>Guests, Northern Islands Grand Ballroom</span>
         </div>
         <div style={{ ...box, flex: '1 1 160px' }}>
           <span style={{ display: 'block', fontFamily: serif, fontSize: 40, lineHeight: 1, color: gold }}>4</span>
-          <span style={{ display: 'block', marginTop: 8, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(245,240,232,0.6)' }}>Function spaces</span>
+          <span style={{ display: 'block', marginTop: 8, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(var(--text-rgb),0.6)' }}>Function spaces</span>
         </div>
         <div style={{ ...box, flex: '2 1 280px', display: 'flex', flexWrap: 'wrap', gap: 8, alignContent: 'center' }}>
           {['Pan de Azucar', 'Bantigue', 'Gigantes', 'Agho'].map(s => (
-            <span key={s} style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: cream, background: 'rgba(201,162,39,0.14)', padding: '7px 12px' }}>{s}</span>
+            <span key={s} style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: cream, background: 'rgba(var(--accent-rgb),0.14)', padding: '7px 12px' }}>{s}</span>
           ))}
         </div>
       </div>
@@ -402,7 +402,7 @@ function BelmontFeature() {
         <span style={eyebrow}>The Vision</span>
         <h3 style={heading}>A VISION FOR WHAT’S AHEAD</h3>
         <p style={{ ...para, margin: '0 0 24px' }}>{BEL_VISION_INTRO}</p>
-        <blockquote style={{ margin: 0, padding: '24px clamp(16px, 4vw, 36px)', background: 'rgba(201,162,39,0.07)', borderTop: '2px solid ' + gold, borderBottom: '2px solid ' + gold, fontFamily: serif, fontSize: 'clamp(17px, 1.9vw, 21px)', lineHeight: 1.65, fontStyle: 'italic', color: cream, textAlign: 'left' }}>
+        <blockquote style={{ margin: 0, padding: '24px clamp(16px, 4vw, 36px)', background: 'rgba(var(--accent-rgb),0.07)', borderTop: '2px solid ' + gold, borderBottom: '2px solid ' + gold, fontFamily: serif, fontSize: 'clamp(17px, 1.9vw, 21px)', lineHeight: 1.65, fontStyle: 'italic', color: cream, textAlign: 'left' }}>
           {BEL_VISION_QUOTE}
         </blockquote>
       </div>
@@ -443,10 +443,10 @@ function BelmontFeature() {
       <div style={divider} />
 
       {/* contact */}
-      <div style={{ maxWidth: 820, margin: '0 auto', border: '1px solid rgba(201,162,39,0.4)', padding: 'clamp(20px, 3vw, 34px)' }}>
+      <div style={{ maxWidth: 820, margin: '0 auto', border: '1px solid rgba(var(--accent-rgb),0.4)', padding: 'clamp(20px, 3vw, 34px)' }}>
         <span style={eyebrow}>For inquiries and reservations</span>
         <h3 style={{ fontFamily: serif, fontWeight: 500, fontSize: 26, color: cream, margin: '0 0 14px' }}>Belmont Hotel Iloilo</h3>
-        <p style={{ fontSize: 14, lineHeight: 1.9, color: 'rgba(245,240,232,0.82)', margin: 0 }}>
+        <p style={{ fontSize: 14, lineHeight: 1.9, color: 'rgba(var(--text-rgb),0.82)', margin: 0 }}>
           Iloilo Business Park, Mandurriao, Iloilo City<br />
           Trunkline: <a href="tel:+63335000840" style={{ color: gold, textDecoration: 'none' }}>(033) 500 0840</a><br />
           Website: <a href="https://www.belmontiloilo.com" target="_blank" rel="noopener noreferrer" style={{ color: gold, textDecoration: 'none' }}>www.belmontiloilo.com</a><br />
@@ -471,8 +471,8 @@ function FacebookVideo() {
     '&show_text=false&width=' + FB_MAX_WIDTH + '&t=0'
 
   return (
-    <section style={{ background: '#0d0d0d', padding: 'clamp(24px, 4vw, 44px) clamp(16px, 3vw, 40px)', textAlign: 'center' }}>
-      <span style={{ display: 'block', fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#C9A227', marginBottom: 18 }}>
+    <section style={{ background: 'var(--sec2)', padding: 'clamp(24px, 4vw, 44px) clamp(16px, 3vw, 40px)', textAlign: 'center' }}>
+      <span style={{ display: 'block', fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: 18 }}>
         Watch · Latest Video
       </span>
 
@@ -488,15 +488,15 @@ function FacebookVideo() {
         />
       </div>
 
-      <p style={{ margin: '16px 0 0', fontSize: 12, letterSpacing: '0.12em', color: 'rgba(245,240,232,0.7)' }}>
-        Video credit: <span style={{ color: '#F5F0E8' }}>{FB_CREDIT}</span>
+      <p style={{ margin: '16px 0 0', fontSize: 12, letterSpacing: '0.12em', color: 'rgba(var(--text-rgb),0.7)' }}>
+        Video credit: <span style={{ color: 'var(--white)' }}>{FB_CREDIT}</span>
       </p>
 
       <a
         href={FB_VIDEO_URL}
         target="_blank"
         rel="noopener noreferrer"
-        style={{ display: 'inline-block', marginTop: 18, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#C9A227', textDecoration: 'none' }}
+        style={{ display: 'inline-block', marginTop: 18, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)', textDecoration: 'none' }}
       >
         Watch on Facebook →
       </a>

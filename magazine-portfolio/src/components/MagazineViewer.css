@@ -20,8 +20,8 @@
   justify-content: space-between;
   padding: 0 16px;
   height: 54px;
-  background: rgba(10,10,8,0.97);
-  border-bottom: 1px solid rgba(201,150,12,0.15);
+  background: rgba(var(--bg-rgb),0.97);
+  border-bottom: 1px solid rgba(var(--accent-rgb),0.15);
   flex-shrink: 0;
   gap: 12px;
   z-index: 10;
@@ -33,9 +33,9 @@
 
 .mv__close {
   width: 34px; height: 34px;
-  background: rgba(245,240,232,0.06);
-  border: 1px solid rgba(245,240,232,0.12);
-  color: rgba(245,240,232,0.7);
+  background: rgba(var(--text-rgb),0.06);
+  border: 1px solid rgba(var(--text-rgb),0.12);
+  color: rgba(var(--text-rgb),0.7);
   font-size: 13px;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
@@ -44,7 +44,7 @@
   transition: all 0.2s;
   font-family: inherit;
 }
-.mv__close:hover { background: rgba(201,150,12,0.2); border-color: var(--gold-dim); color: var(--gold-light); }
+.mv__close:hover { background: rgba(var(--accent-rgb),0.2); border-color: var(--gold-dim); color: var(--gold-light); }
 
 .mv__issue-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .mv__issue-label {
@@ -62,14 +62,14 @@
   font-family: 'Cormorant Garamond', serif;
   font-size: 20px; font-weight: 300; color: var(--gold-light); line-height: 1;
 }
-.mv__counter-sep { font-size: 11px; color: rgba(245,240,232,0.2); margin: 0 3px; }
-.mv__counter-tot { font-size: 11px; color: rgba(245,240,232,0.3); letter-spacing: 0.5px; }
+.mv__counter-sep { font-size: 11px; color: rgba(var(--text-rgb),0.2); margin: 0 3px; }
+.mv__counter-tot { font-size: 11px; color: rgba(var(--text-rgb),0.3); letter-spacing: 0.5px; }
 
 .mv__btn {
   width: 34px; height: 34px;
   background: transparent;
-  border: 1px solid rgba(245,240,232,0.1);
-  color: rgba(245,240,232,0.55);
+  border: 1px solid rgba(var(--text-rgb),0.1);
+  color: rgba(var(--text-rgb),0.55);
   font-size: 15px;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
@@ -78,7 +78,7 @@
 }
 .mv__btn:hover,
 .mv__btn--active {
-  background: rgba(201,150,12,0.12);
+  background: rgba(var(--accent-rgb),0.12);
   border-color: var(--gold-dim);
   color: var(--gold-light);
 }
@@ -176,11 +176,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(240,236,228,0.85);
+  background: rgba(var(--text-rgb),0.85);
 }
 .mv__spinner {
   width: 28px; height: 28px;
-  border: 2px solid rgba(201,150,12,0.2);
+  border: 2px solid rgba(var(--accent-rgb),0.2);
   border-top-color: var(--gold);
   border-radius: 50%;
   animation: mv-spin 0.8s linear infinite;
@@ -194,9 +194,9 @@
   transform: translateY(-50%);
   z-index: 5;
   width: 44px; height: 72px;
-  background: rgba(10,10,8,0.55);
-  border: 1px solid rgba(201,150,12,0.12);
-  color: rgba(245,240,232,0.55);
+  background: rgba(var(--bg-rgb),0.55);
+  border: 1px solid rgba(var(--accent-rgb),0.12);
+  color: rgba(var(--text-rgb),0.55);
   font-size: 18px;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
@@ -204,7 +204,7 @@
   font-family: inherit;
 }
 .mv__nav:hover:not(:disabled) {
-  background: rgba(201,150,12,0.12);
+  background: rgba(var(--accent-rgb),0.12);
   color: var(--gold-light);
   border-color: var(--gold-dim);
 }
@@ -215,7 +215,7 @@
 /* ── Progress ───────────────────────────────────────────── */
 .mv__progress-track {
   height: 2px;
-  background: rgba(201,150,12,0.1);
+  background: rgba(var(--accent-rgb),0.1);
   flex-shrink: 0;
 }
 .mv__progress-fill {
@@ -231,8 +231,8 @@
   justify-content: space-between;
   padding: 0 16px;
   height: 50px;
-  background: rgba(10,10,8,0.97);
-  border-top: 1px solid rgba(201,150,12,0.1);
+  background: rgba(var(--bg-rgb),0.97);
+  border-top: 1px solid rgba(var(--accent-rgb),0.1);
   flex-shrink: 0;
   gap: 8px;
 }
@@ -240,26 +240,26 @@
 .mv__bottom-btn {
   font-size: 10px; font-weight: 600; letter-spacing: 2px;
   text-transform: uppercase; background: transparent;
-  border: 1px solid rgba(201,150,12,0.15);
-  color: rgba(245,240,232,0.45); padding: 8px 18px;
+  border: 1px solid rgba(var(--accent-rgb),0.15);
+  color: rgba(var(--text-rgb),0.45); padding: 8px 18px;
   cursor: pointer; transition: all 0.2s; white-space: nowrap;
   font-family: inherit;
 }
 .mv__bottom-btn:hover:not(:disabled) {
   border-color: var(--gold-dim);
   color: var(--gold-light);
-  background: rgba(201,150,12,0.06);
+  background: rgba(var(--accent-rgb),0.06);
 }
 .mv__bottom-btn:disabled { opacity: 0.2; cursor: default; }
-.mv__bottom-btn--mid { border-color: rgba(201,150,12,0.25); color: rgba(245,240,232,0.55); }
+.mv__bottom-btn--mid { border-color: rgba(var(--accent-rgb),0.25); color: rgba(var(--text-rgb),0.55); }
 
 /* ── Thumbnail Strip ────────────────────────────────────── */
 .mv__thumbs {
   position: absolute;
   bottom: 50px;
   left: 0; right: 0;
-  background: rgba(10,10,8,0.97);
-  border-top: 1px solid rgba(201,150,12,0.15);
+  background: rgba(var(--bg-rgb),0.97);
+  border-top: 1px solid rgba(var(--accent-rgb),0.15);
   z-index: 20;
   animation: mv-thumbs-in 0.2s ease;
   max-height: 155px;
@@ -275,15 +275,15 @@
 .mv__thumb {
   flex-shrink: 0; width: 68px;
   display: flex; flex-direction: column; align-items: center; gap: 4px;
-  background: transparent; border: 1px solid rgba(245,240,232,0.07);
+  background: transparent; border: 1px solid rgba(var(--text-rgb),0.07);
   padding: 3px; cursor: pointer; transition: border-color 0.2s;
   font-family: inherit;
 }
-.mv__thumb:hover { border-color: rgba(201,150,12,0.4); }
+.mv__thumb:hover { border-color: rgba(var(--accent-rgb),0.4); }
 .mv__thumb.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-dim); }
 
 .mv__thumb img { width: 62px; height: 86px; object-fit: cover; display: block; background: #eee; }
-.mv__thumb-num { font-size: 9px; color: rgba(245,240,232,0.3); letter-spacing: 0.5px; }
+.mv__thumb-num { font-size: 9px; color: rgba(var(--text-rgb),0.3); letter-spacing: 0.5px; }
 .mv__thumb.active .mv__thumb-num { color: var(--gold-dim); }
 
 /* ══════════════════════════════════════════════════════════

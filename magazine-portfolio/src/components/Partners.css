@@ -3,8 +3,8 @@
 ═══════════════════════════════════════════════════════════════════════════ */
 .partners {
   background: var(--black2);
-  border-top: 1px solid rgba(201,150,12,0.12);
-  border-bottom: 1px solid rgba(201,150,12,0.12);
+  border-top: 1px solid rgba(var(--accent-rgb),0.12);
+  border-bottom: 1px solid rgba(var(--accent-rgb),0.12);
   padding: 56px 0 48px;
   overflow: hidden;
 }
@@ -31,7 +31,7 @@
 .partners__sub {
   font-size: 12px;
   font-weight: 300;
-  color: rgba(245,240,232,0.35);
+  color: rgba(var(--text-rgb),0.35);
   letter-spacing: 0.3px;
   max-width: 480px;
 }
@@ -88,13 +88,13 @@
   justify-content: center;
   padding: 0 40px;
   height: 100px;
-  border-right: 1px solid rgba(201,150,12,0.08);
+  border-right: 1px solid rgba(var(--accent-rgb),0.08);
   flex-shrink: 0;
   transition: border-color 0.3s;
 }
 
 .partners__logo-wrap:hover {
-  border-color: rgba(201,150,12,0.2);
+  border-color: rgba(var(--accent-rgb),0.2);
 }
 
 .partners__logo {
