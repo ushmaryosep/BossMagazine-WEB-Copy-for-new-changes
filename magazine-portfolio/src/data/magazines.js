@@ -6,7 +6,27 @@ function pages(issue, count, coverName = '1%20Cover%20Page') {
   return arr
 }
 
+// Issues kept in src/assets: Vite bundles every page and gives back its URL.
+// Pages are sorted by the number in the file name (1.png, 2.png … 36.png).
+function assetPages(files) {
+  const num = path => parseInt(path.split('/').pop(), 10)
+  return Object.keys(files).sort((a, b) => num(a) - num(b)).map(k => files[k])
+}
+
+const DEC_2026 = assetPages(import.meta.glob(
+  '../assets/Magazine Issues/DECEMBER 2026 ISSUE/*.png',
+  { eager: true, query: '?url', import: 'default' },
+))
+
 const magazines = [
+  {
+    id: 6,
+    title: 'December 2026',
+    issue: 'Issue 06',
+    date: 'December 2026',
+    cover_image: DEC_2026[0],
+    pages: DEC_2026,
+  },
   {
     id: 5,
     title: 'November 2026',
