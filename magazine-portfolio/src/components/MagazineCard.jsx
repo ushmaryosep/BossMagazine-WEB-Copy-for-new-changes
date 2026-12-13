@@ -23,7 +23,7 @@ export default function MagazineCard({ magazine, onOpen }) {
 
       <div className="mag-card__info">
         <span className="mag-card__title">{title}</span>
-        <span className="mag-card__date">{date}</span>
+        {date && date !== title && <span className="mag-card__date">{date}</span>}
       </div>
     </div>
   )

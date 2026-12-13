@@ -1,0 +1,94 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOBILE POLISH (phones ≤ 600px)
+   Loaded last from App.jsx. Every rule starts with `html` so it wins over the
+   page stylesheets without !important.
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* Never let one wide row push the whole page sideways */
+html, body { overflow-x: clip; }
+
+@media (max-width: 600px) {
+
+  /* ── Navbar ─────────────────────────────────────────────────────────── */
+  html .navbar { padding-left: 18px; padding-right: 18px; }
+  html .navbar__logo img { height: 36px; }
+  html .navbar__burger { padding: 10px; margin-right: -10px; }  /* bigger tap target */
+  html .navbar__mobile a { padding-top: 16px; padding-bottom: 16px; }
+
+  /* ── Home: issue covers ─────────────────────────────────────────────────
+     Label above the cover, title + "Read Issue" below it, so nothing sits
+     on top of the cover art. */
+  html .issue-cover {
+    height: auto;
+    padding: 14px 14px 18px;
+    border: 1px solid rgba(var(--accent-rgb),0.12);
+  }
+  html .issue-cover__eyebrow {
+    position: static;
+    margin-bottom: 12px;
+    font-size: 9px;
+    text-shadow: none;
+  }
+  html .issue-cover__mag { flex: none; overflow: visible; }
+  html .issue-cover__mag::after { display: none; }
+  html .issue-cover__img {
+    height: auto;
+    max-width: 300px;
+    margin: 0 auto;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+  }
+  html .issue-cover__mag-footer {
+    position: static;
+    margin-top: 14px;
+    gap: 8px;
+  }
+  html .issue-cover__title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--white);
+    text-shadow: none;
+  }
+  html .issue-cover__link { font-size: 10px; padding: 6px 0 3px; }
+
+  /* ── Home: swipe rows snap to each card ─────────────────────────────── */
+  html .home-sub-row,
+  html .magazines-row {
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+  }
+  html .home-sub-item,
+  html .magazines-row .mag-card { scroll-snap-align: start; }
+
+  html .magazines-row .mag-card,
+  html .magazines-row .mag-card__cover { width: 140px; }
+  html .magazines-row .mag-card__cover { height: 190px; }
+
+  /* ── Article cards: easier to read and tap ──────────────────────────── */
+  html .article-card__excerpt { font-size: 13px; line-height: 1.65; color: rgba(var(--text-rgb),0.6); }
+  html .article-card__read { display: inline-block; padding: 8px 0; }
+
+  /* ── Magazines page: two covers per row, filling the width ──────────── */
+  html .magazines-page { padding-top: 76px; }
+  html .magazines-page__hero { padding: 40px 20px 28px; }
+  html .magazines-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 24px 20px 48px;
+    gap: 28px 14px;
+  }
+  html .magazines-page__grid .mag-card,
+  html .magazines-page__grid .mag-card__cover { width: 100%; }
+  html .magazines-page__grid .mag-card__cover { height: auto; aspect-ratio: 180 / 245; }
+  html .mag-card__title { font-size: 14px; }
+
+  /* ── About: space between the webmasters list and the office details ── */
+  html .about-editorial__grid--webmasters { margin-bottom: 44px; }
+  html .about-editorial__office-text { font-size: 14px; color: rgba(var(--text-rgb),0.62); }
+
+  /* ── Footer: editorial board as a readable list ─────────────────────── */
+  html .footer__editorial-list { flex-direction: column; gap: 8px; }
+  html .footer__editorial-list span { font-size: 12px; color: rgba(var(--text-rgb),0.55); }
+  html .footer__editorial-list em { color: rgba(var(--text-rgb),0.8); }
+
+  /* ── Comfortable reading on article pages ───────────────────────────── */
+  html .article-detail__body p { font-size: 16px; line-height: 1.8; }
+}

@@ -10,6 +10,7 @@ import Articles from './pages/Articles'
 import ArticleDetail from './pages/ArticleDetail'
 import Magazines from './pages/Magazines'
 import About from './pages/About'
+import './mobile.css'
 
 // Scroll to top on route change
 function ScrollToTop() {

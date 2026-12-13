@@ -9,13 +9,14 @@
 /* ── 3-Column Outer Layout ─────────────────────────────────────────────── */
 .home-layout {
   display: grid;
-  grid-template-columns: 100px 1fr 100px;
+  grid-template-columns: 100px minmax(0, 1fr) 100px;
   padding-top: 64px;
   min-height: 100vh;
   background: var(--black);
 }
 
 .home-center {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -653,7 +654,7 @@
    RESPONSIVE — TABLET (601px – 1024px)
 ═══════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 1024px) {
-  .home-layout { grid-template-columns: 56px 1fr 56px; }
+  .home-layout { grid-template-columns: 56px minmax(0, 1fr) 56px; }
   .side-ad { width: 44px; height: 240px; }
   .side-ad__text { font-size: 8px; }
 
@@ -667,7 +668,7 @@
 @media (max-width: 600px) {
 
   /* Kill side ads entirely */
-  .home-layout { grid-template-columns: 1fr; padding-top: 62px; }
+  .home-layout { grid-template-columns: minmax(0, 1fr); padding-top: 62px; }
   .home-side { display: none; }
 
   /* Banner ad — natural height on mobile */
